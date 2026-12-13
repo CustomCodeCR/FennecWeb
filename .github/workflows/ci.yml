@@ -1,4 +1,4 @@
-name: Fennec candidate CI
+name: Fennec frontend CI
 on:
   push:
     branches: ['feature/fennec-it-platform-2.0.0']
@@ -9,19 +9,6 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: fennec_ci
-          POSTGRES_PASSWORD: fennec_ci_ephemeral
-          POSTGRES_DB: fennec_ci
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U fennec_ci"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,30 +17,3 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint && pnpm test && pnpm type-check && pnpm build
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - run: dotnet build services/FennecSupport/FennecSupport.csproj --configuration Release
-      - run: dotnet run --project services/FennecSupport --configuration Release --no-build -- --self-test
-      - name: PostgreSQL API integration (ephemeral credentials)
-        env:
-          Postgres__ConnectionString: Host=127.0.0.1;Port=5432;Database=fennec_ci;Username=fennec_ci;Password=fennec_ci_ephemeral
-          Auth__Jwt__SecretKey: synthetic-ci-only-key-not-for-real-auth-2026
-          Auth__Jwt__Issuer: fennec-ci
-          Auth__Jwt__Audience: fennec-ci
-          ASPNETCORE_URLS: http://127.0.0.1:5088
-          FENNEC_TEST_ORIGIN: http://127.0.0.1:5088
-        run: |
-          set -euo pipefail
-          docker exec -i ${{ job.services.postgres.id }} psql -v ON_ERROR_STOP=1 -U fennec_ci -d fennec_ci < services/FennecSupport/db/001_initial.sql
-          dotnet run --project services/FennecSupport --configuration Release --no-build --no-launch-profile > /tmp/fennec-ci.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/fennec-ci.log' EXIT
-          for attempt in $(seq 1 30); do
-            if curl -fsS "$FENNEC_TEST_ORIGIN/health/ready"; then break; fi
-            sleep 1
-          done
-          curl -fsS "$FENNEC_TEST_ORIGIN/health/ready"
-          node tests/integration.mjs
-          count=$(docker exec ${{ job.services.postgres.id }} psql -At -U fennec_ci -d fennec_ci -c "select count(*) from fennec.outbox")
-          test "$count" = 2

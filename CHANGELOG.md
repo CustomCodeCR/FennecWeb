@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — candidate, 2026-12-13
+
+- Make FennecWeb frontend-only; remove transitional .NET API, SQL, workers and backend integration tests from the current tree. Prior commit remains in history, not a released backend.
+- Limit CI to Vue/TypeScript, design and build validation; enforce repository boundary via tests.
+- Add development-only read-only local preview and document proposed remote API contract. No new DH components, no production access or deployment.
+
 ## 2.0.0 — candidate, 2026-12-13
 
 ### Breaking
