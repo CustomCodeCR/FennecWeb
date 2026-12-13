@@ -17,7 +17,7 @@
       "status": "transitional-candidate"
     }
   ],
-  "globalVersionStatus": "pending coordinated release; no published global version changed",
+  "globalVersionStatus": "provisional prerelease; verify all coordinated component heads and reconcile concurrent releases before publishing",
   "designSource": {
     "repo": "CustomCodeCR/DholeWeb",
     "commit": "a83c9675e80336b1f1de1766bb34a145ce8d399c"
@@ -29,6 +29,8 @@
     "signalR": "pending",
     "notificationRecipients": "protected runtime settings pending",
     "staging": "pending",
-    "production": "not authorized"
-  }
+    "production": "not authorized",
+    "observer": "reuse existing DholeSystem observer; runtime contract review pending"
+  },
+  "globalVersionCandidate": "3.51.0-fennec.1"
 }

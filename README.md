@@ -21,3 +21,7 @@ Provision an isolated PostgreSQL database, apply services/FennecSupport/db/001_i
 
 ## Release gates (not complete)
 Auth system registration and roles/scopes, API Gateway routes, tenant/client isolation for external ticket submission, Redis Streams Outbox/Inbox dispatcher and SignalR invalidation with reconnect and reconciliation, Notifications TO/CC in protected runtime configuration, emergency watchdog, independent infrastructure, audit ingestion, ticket comments/attachments/SLA/assignment/admin UI, incident dashboard, all additional technical modules, actual integration tests, staging and production approval. No alerts are sent by this candidate. Outbox is persisted, not dispatched. Keep email recipients outside this public repository. See docs/architecture.md and release-manifest.json.
+
+Existing DholeSystem observer: the central manifest records an independent observer and historical runtime verification of 39 components and 17 workers on 2026-12-07, but no verified alert recipients or long-term persistence. Reuse and validate its existing feed before enabling Fennec probes for Dhole/Galago. The new HTTPS probe worker is a disabled complementary capability (e.g. Pangolin or independent checks), not a replacement of the deployed observer.
+
+CI also runs an isolated PostgreSQL integration test with synthetic JWTs and no production access. Validate its final workflow status before promotion.

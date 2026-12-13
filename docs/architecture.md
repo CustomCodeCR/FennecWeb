@@ -23,3 +23,6 @@ No hard deletion of tickets; cancel via audited transition. Health checks disclo
 
 ## Operational boundary
 This repository contains a transitional API project to validate the foundation; extract it to a dedicated service repository before release if required by ecosystem policy. The old public Fennec may have consumers; its routes, domain and content must be inventoried before any cutover. Do not deploy replacement over legacy ingress. No force push or production workflow.
+
+## Existing monitoring integration
+The current DholeSystem manifest contains observerIndependentRelease and observerRuntimeRepair records. Do not replace existing monitoring. Consume its authenticated snapshots, inventory and realtime contracts after auditing actual endpoints and retention; only probe targets not covered by the existing observer or intentional independent checks. Historical verification is not proof of current availability. Alert recipients remain unconfigured until the protected notification pipeline and watchdog are validated.

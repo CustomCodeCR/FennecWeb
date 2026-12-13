@@ -21,7 +21,7 @@ const integrated = computed(() => active.value === 'Tickets' || active.value ===
 let generation = 0
 let expiry: ReturnType<typeof setTimeout> | undefined
 function toggleTheme(){ dark.value = !dark.value; document.documentElement.classList.toggle('dark',dark.value) }
-function clearSession(){ ++generation; if(expiry) clearTimeout(expiry); token.value=''; password.value=''; rows.value=[]; loading.value=false }
+function clearSession(){ ++generation; if(expiry) clearTimeout(expiry); token.value=''; email.value=''; password.value=''; rows.value=[]; subject.value=''; description.value=''; operation.value=''; message.value=''; loading.value=false }
 function unwrap(value: any): any { for(let i=0;i<4;i++){ if(!value || typeof value !== 'object') break; const next=value.data ?? value.value ?? value.result; if(next===undefined)break; value=next } return value }
 async function login(){
   if(!authEnabled || loading.value)return
@@ -42,8 +42,9 @@ async function login(){
 }
 async function api(path:string,init:RequestInit={}){
   if(!token.value)throw new Error('Se requiere autenticación.')
-  const response=await fetch('/api/fennec'+path,{...init,cache:'no-store',headers:{...init.headers,Authorization:'Bearer '+token.value,'Content-Type':'application/json'}})
-  if(response.status===401){clearSession();throw new Error('Sesión no autorizada.')}
+  const requestToken=token.value
+  const response=await fetch('/api/fennec'+path,{...init,cache:'no-store',headers:{...init.headers,Authorization:'Bearer '+requestToken,'Content-Type':'application/json'}})
+  if(response.status===401){if(token.value===requestToken)clearSession();throw new Error('Sesión no autorizada.')}
   if(!response.ok)throw new Error('Solicitud rechazada ('+response.status+').')
   return response.json()
 }
