@@ -1,0 +1,11 @@
+BEGIN;
+CREATE SCHEMA IF NOT EXISTS fennec;
+CREATE TABLE IF NOT EXISTS fennec.tickets(id uuid PRIMARY KEY,number bigint GENERATED ALWAYS AS IDENTITY UNIQUE,requester text NOT NULL,operation_id uuid NOT NULL,subject varchar(160) NOT NULL,description varchar(4000) NOT NULL,system text NOT NULL CHECK(system IN ('Dhole','Galago','Pangolin','Fennec','Infrastructure')),status text NOT NULL DEFAULT 'New' CHECK(status IN ('New','Assigned','InProgress','Waiting','Resolved','Closed','Cancelled')),revision int NOT NULL DEFAULT 1,created_at timestamptz NOT NULL DEFAULT now(),updated_at timestamptz NOT NULL DEFAULT now(),UNIQUE(requester,operation_id));
+CREATE INDEX IF NOT EXISTS tickets_requester_number_idx ON fennec.tickets(requester,number DESC);
+CREATE TABLE IF NOT EXISTS fennec.ticket_history(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,ticket_id uuid NOT NULL REFERENCES fennec.tickets(id),actor text NOT NULL,previous_status text NOT NULL,new_status text NOT NULL,revision int NOT NULL,changed_at timestamptz NOT NULL DEFAULT now(),UNIQUE(ticket_id,revision));
+CREATE TABLE IF NOT EXISTS fennec.incidents(id uuid PRIMARY KEY,target_id text NOT NULL,opened_at timestamptz NOT NULL DEFAULT now(),recovered_at timestamptz);
+CREATE UNIQUE INDEX IF NOT EXISTS one_open_incident_per_target ON fennec.incidents(target_id) WHERE recovered_at IS NULL;
+CREATE TABLE IF NOT EXISTS fennec.probe_state(id text PRIMARY KEY,state text NOT NULL DEFAULT 'Unknown',successes int NOT NULL DEFAULT 0,failures int NOT NULL DEFAULT 0,checked_at timestamptz,incident_id uuid REFERENCES fennec.incidents(id));
+CREATE TABLE IF NOT EXISTS fennec.outbox(id uuid PRIMARY KEY,event_type text NOT NULL,aggregate_id uuid NOT NULL,payload jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT now(),published_at timestamptz,attempts int NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS fennec.inbox(event_id uuid PRIMARY KEY,processed_at timestamptz NOT NULL DEFAULT now());
+COMMIT;

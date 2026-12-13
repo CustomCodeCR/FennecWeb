@@ -1,30 +1,24 @@
-name: Fennec Web CI
-
+name: Fennec candidate CI
 on:
+  push:
+    branches: ['feature/fennec-it-platform-2.0.0']
   pull_request:
-    branches:
-      - develop
-
+    branches: [develop]
 permissions:
   contents: read
-
 jobs:
-  build-and-test:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node 22
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '22.20.0'
-      - name: Install
-        run: npm install --no-audit --no-fund
-      - name: Lint
-        run: npm run lint
-      - name: Tests
-        run: npm test
-      - name: Type-check
-        run: npm run typecheck
-      - name: Build Nuxt
-        run: npm run build
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm test && pnpm type-check && pnpm build
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build services/FennecSupport/FennecSupport.csproj --configuration Release
+      - run: dotnet run --project services/FennecSupport --configuration Release --no-build -- --self-test

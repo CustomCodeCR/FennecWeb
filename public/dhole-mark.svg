@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 74 360 360" role="img" aria-labelledby="dhole-title">
+  <title id="dhole-title">DHOLE ERP</title>
+  <g id="erp-symbol" fill="#A90E19" transform="translate(180 254)">
+    <path id="module-1" d="M-10 -170 H-87 A83 83 0 0 0 -170 -87 V-10 H-94 A94 94 0 0 1 -10 -94 Z"/>
+    <path id="module-2" transform="rotate(90)" d="M-10 -170 H-87 A83 83 0 0 0 -170 -87 V-10 H-94 A94 94 0 0 1 -10 -94 Z"/>
+    <path id="module-3" transform="rotate(180)" d="M-10 -170 H-87 A83 83 0 0 0 -170 -87 V-10 H-94 A94 94 0 0 1 -10 -94 Z"/>
+    <path id="module-4" transform="rotate(270)" d="M-10 -170 H-87 A83 83 0 0 0 -170 -87 V-10 H-94 A94 94 0 0 1 -10 -94 Z"/>
+    <circle id="central-core" r="65"/>
+  </g>
+</svg>

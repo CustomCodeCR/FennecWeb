@@ -1,0 +1,34 @@
+{
+  "releaseId": "FENNEC-20261213-IT-200",
+  "component": "FennecWeb",
+  "version": "2.0.0",
+  "previousDevelopVersion": "1.0.0",
+  "observedMasterVersion": "0.0.0",
+  "candidateBranch": "feature/fennec-it-platform-2.0.0",
+  "status": "candidate-not-promoted",
+  "components": [
+    {
+      "name": "FennecWeb",
+      "version": "2.0.0"
+    },
+    {
+      "name": "FennecSupport",
+      "version": "2.0.0",
+      "status": "transitional-candidate"
+    }
+  ],
+  "globalVersionStatus": "pending coordinated release; no published global version changed",
+  "designSource": {
+    "repo": "CustomCodeCR/DholeWeb",
+    "commit": "a83c9675e80336b1f1de1766bb34a145ce8d399c"
+  },
+  "integration": {
+    "auth": "pending",
+    "gateway": "pending",
+    "redis": "pending",
+    "signalR": "pending",
+    "notificationRecipients": "protected runtime settings pending",
+    "staging": "pending",
+    "production": "not authorized"
+  }
+}

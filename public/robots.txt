@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /
-
-# Staging / develop: no indexar este entorno.
